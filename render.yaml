@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: instant-rag
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+
+    # Render injects PORT automatically — no need to set it here
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: PYTHONPATH
+        value: /app
+      # Optional — add via Render Dashboard > Environment > Secret Files
+      # - key: POLYGON_RPC
+      #   value: https://polygon-mainnet.g.alchemy.com/v2/YOUR_KEY
+      # - key: PRIVATE_KEY
+      #   sync: false   # marks it as a secret in Render UI
+
+    # Free tier: 512 MB RAM, auto-sleep after 15 min inactivity
+    # Models are pre-baked into the image so cold-start is ~30s not 5 min
+    healthCheckPath: /health
+
+    # Build takes ~5-8 min first time (torch + model download)
+    # Subsequent builds use Docker layer cache if requirements.txt unchanged

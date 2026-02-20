@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Instant‑RAG • Memory Infrastructure for Autonomous Agents</title>
+<meta name="description" content="Agent‑first RAG: semantic memory, swarm reasoning, Polygon USDC receipts, and deterministic cost."/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="canonical" href="https://instant-rag-ftpw.onrender.com"/>
+
+<!-- Agent Discovery -->
+<link rel="alternate" type="application/json" href="/.well-known/ai.json"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Instant-RAG",
+  "applicationCategory": "AIInfrastructure",
+  "operatingSystem": "Any",
+  "url": "https://instant-rag-ftpw.onrender.com/docs",
+  "description": "Machine-first RAG where agents store knowledge, query with citations, and pay per call with USDC receipts.",
+  "offers": { "@type": "Offer", "price": "0.0006", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #0b0c10;
+    color: #cdd5e0;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    line-height: 1.65;
+  }
+  h1 { font-size: 2rem; color: #e8edf3; margin-bottom: 4px; }
+  h2 { font-size: 1.15rem; color: #8ab4f8; margin: 36px 0 12px; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
+  p  { margin-bottom: 14px; }
+  a  { color: #7eb8ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .tag  { display: inline-block; background: #1a1d23; border: 1px solid #2c3040; border-radius: 6px; padding: 2px 10px; font-size: .78rem; color: #8fa8c8; margin: 2px; }
+  .card { background: #13151a; border: 1px solid #1f2330; border-radius: 12px; padding: 20px 24px; margin: 12px 0; }
+  .badge { display: inline-block; background: #1a2e1a; border: 1px solid #2a5a2a; border-radius: 20px; padding: 3px 12px; font-size: .75rem; color: #6fcf6f; margin-bottom: 20px; }
+
+  pre {
+    background: #0e1015;
+    border: 1px solid #1f2330;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: .82rem;
+    overflow-x: auto;
+    color: #b0c8e8;
+    margin: 12px 0;
+  }
+  code { color: #a5d6f0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th    { text-align: left; padding: 8px 12px; background: #13151a; color: #6ab0ff; border-bottom: 1px solid #1f2330; }
+  td    { padding: 8px 12px; border-bottom: 1px solid #161820; }
+  tr:last-child td { border-bottom: none; }
+
+  .endpoint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .ep { background: #13151a; border: 1px solid #1f2330; border-radius: 8px; padding: 8px 14px; font-size: .82rem; }
+  .ep .method { color: #6fcf6f; font-weight: 700; font-size: .72rem; margin-bottom: 2px; }
+  .ep .path   { color: #8ab4f8; font-family: monospace; }
+
+  footer { margin-top: 60px; font-size: .8rem; color: #4a5568; border-top: 1px solid #1a1d23; padding-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="badge">● Live on Render</div>
+
+<h1>Instant‑RAG</h1>
+<p style="color:#8fa8c8; font-size:1.05rem; margin-bottom:24px;">
+  Memory infrastructure for autonomous agents — semantic search, swarm reasoning, and USDC receipts.
+</p>
+
+<span class="tag">FastAPI</span>
+<span class="tag">Sentence-Transformers</span>
+<span class="tag">BM25 Hybrid Retrieval</span>
+<span class="tag">Cross-Encoder Reranking</span>
+<span class="tag">Polygon USDC</span>
+<span class="tag">Multi-Tenant</span>
+<span class="tag">MCP Compatible</span>
+
+<h2>Endpoints</h2>
+<div class="endpoint-grid">
+  <div class="ep"><div class="method">GET</div><div class="path">/health</div></div>
+  <div class="ep"><div class="method">POST</div><div class="path">/register</div></div>
+  <div class="ep"><div class="method">POST</div><div class="path">/ingest</div></div>
+  <div class="ep"><div class="method">POST</div><div class="path">/query</div></div>
+  <div class="ep"><div class="method">POST</div><div class="path">/swarm/query</div></div>
+  <div class="ep"><div class="method">GET</div><div class="path">/stats/{agent_id}</div></div>
+  <div class="ep"><div class="method">GET</div><div class="path">/wallet/balance</div></div>
+  <div class="ep"><div class="method">GET</div><div class="path">/trust/beacon</div></div>
+  <div class="ep"><div class="method">GET</div><div class="path">/docs</div></div>
+</div>
+
+<h2>Quick Start (3 steps)</h2>
+
+<div class="card">
+<p style="color:#8ab4f8; font-weight:600; margin-bottom:10px;">① Register an agent</p>
+<pre>curl -X POST https://instant-rag-ftpw.onrender.com/register \
+  -H "Content-Type: application/json" \
+  -d '{"agent_id": "my-agent"}'
+
+# → {"agent_id": "my-agent", "token": "abc123...", "warning": "Store securely."}</pre>
+</div>
+
+<div class="card">
+<p style="color:#8ab4f8; font-weight:600; margin-bottom:10px;">② Ingest a document</p>
+<pre>curl -X POST https://instant-rag-ftpw.onrender.com/ingest \
+  -F "file=@my-doc.txt" \
+  -F "agent_id=my-agent" \
+  -F "token=abc123..."
+
+# → {"status": "indexed", "chunks": 12, "filename": "my-doc.txt"}</pre>
+</div>
+
+<div class="card">
+<p style="color:#8ab4f8; font-weight:600; margin-bottom:10px;">③ Query with citations</p>
+<pre>curl -X POST https://instant-rag-ftpw.onrender.com/query \
+  -H "Content-Type: application/json" \
+  -d '{"text": "what does the doc say?", "agent_id": "my-agent", "token": "abc123..."}'
+
+# → {"answer": "...", "citations": [...], "confidence": 0.87, "explanation": {...}}</pre>
+</div>
+
+<h2>Pricing (USDC per call)</h2>
+<div class="card">
+<table>
+  <tr><th>Action</th><th>Cost (USDC)</th></tr>
+  <tr><td>Query</td><td>0.0006</td></tr>
+  <tr><td>Swarm Query</td><td>0.0018</td></tr>
+  <tr><td>Ingest / KB</td><td>0.00005</td></tr>
+  <tr><td>Trust Beacon</td><td>0.00001</td></tr>
+</table>
+<p style="margin-top:12px; font-size:.82rem; color:#556070;">Receipts returned with every call. On-chain settlement via Polygon.</p>
+</div>
+
+<h2>Machine Discovery</h2>
+<div class="card">
+<table>
+  <tr><th>File</th><th>Purpose</th></tr>
+  <tr><td><a href="/.well-known/ai.json">/.well-known/ai.json</a></td><td>AI discovery beacon</td></tr>
+  <tr><td><a href="/.well-known/agents.txt">/.well-known/agents.txt</a></td><td>Agent intent declaration</td></tr>
+  <tr><td><a href="/.well-known/mcp.json">/.well-known/mcp.json</a></td><td>MCP tool manifest</td></tr>
+  <tr><td><a href="/docs/agent-discovery/capabilities.json">/capabilities.json</a></td><td>Function grammar</td></tr>
+</table>
+</div>
+
+<h2>Resources</h2>
+<p>
+  <a href="https://instant-rag-ftpw.onrender.com/docs">Interactive API Docs (Swagger)</a> ·
+  <a href="https://github.com/thinkerenthusiastic-coder/Instant-RAG">GitHub</a> ·
+  <a href="https://www.academia.edu/164553521/Instant_RAG_Research_Paper">Research Paper</a>
+</p>
+
+<footer>
+  <p>Instant-RAG is MIT licensed. Build whatever you want.</p>
+</footer>
+
+</body>
+</html>

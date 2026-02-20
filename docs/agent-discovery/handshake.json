@@ -1,0 +1,8 @@
+{
+  "service": "Instant-RAG",
+  "trust_model": "receipt_based",
+  "payment": "polygon_usdc",
+  "openapi": "/docs",
+  "discovery": "agents.txt",
+  "contact": "autonomous"
+}

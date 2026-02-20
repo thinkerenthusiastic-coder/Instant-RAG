@@ -1,0 +1,22 @@
+# Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic==2.5.0
+
+# ML & Embeddings — CPU only (saves ~800 MB vs default CUDA torch)
+# torch is installed separately in Dockerfile via --index-url for CPU build
+sentence-transformers==2.7.0
+huggingface-hub==0.23.0
+transformers>=4.30.0
+scikit-learn>=1.3.0
+numpy==1.24.3
+scipy>=1.11.0
+
+# Utilities
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Blockchain — OPTIONAL, not installed by default (avoids heavy build)
+# Uncomment + pip install manually if you need on-chain Polygon settlement:
+# web3>=6.0.0
